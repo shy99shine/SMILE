@@ -11,8 +11,8 @@ In inference, SMILE generates virtual mIHC images through an iterative sampling 
 ## Installation
 Linux conda environment installation command:
 ```bash
-conda env create -f smile.yml 
-conda activate smile
+conda env create -f smile2.yml 
+conda activate smile2
 ```
 
 ## training commands
