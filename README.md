@@ -61,3 +61,5 @@ Inference input requirement:
 ```bash
 python sample_tiles.py --nfe 32 --corrupt "mixture" --ckpt "HE2IHC" --batch-size 1 --use-fp16 --input-folder /home/labuser1/Desktop/external_scan_paper/pc2 --output-folder /home/labuser1/Desktop/external_scan_paper/pc2/inferredihc
 ```
+
+Portions of this code are adapted from I2SB (NVIDIA) and are licensed under the NVIDIA Source Code License (see LICENSE). This license permits non-commercial use only.
