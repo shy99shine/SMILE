@@ -32,7 +32,7 @@ conda activate smile2
     └── val/
         ├── HE/
         └── IHC/
-- Tiles: RGB `.png`, 256 × 256 px, at 10x (≈ X µm/px). Other formats are ignored.
+- Tiles: RGB `.png`, 256 × 256 pixels.
 - H&E and IHC tiles are paired by natural-sorted filename order, so give each pair
   the same filename (e.g. `tile_0001.png` in both `HE/` and `IHC/`) and keep the
   number of files in both folders identical.
