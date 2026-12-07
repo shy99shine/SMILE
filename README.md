@@ -15,12 +15,27 @@ conda env create -f smile2.yml
 conda activate smile2
 ```
 
-## training commands
+## Training commands
 - `--num-itr`= (total # of training pair / 128) * 100 + 1
 - `--lr-step` = total # of training pair / 128
 - `--save-pt-every` = (total # of training pair / 128) * 10
 - `--val-every` = (total # of training pair / 128) * 10
 - `--dataset-dir`: path for the training/val sets
+  
+### Dataset structure
+`--dataset-dir` must contain paired, co-registered H&E and mIHC tiles:
+
+    dataset-dir/
+    ├── train/
+    │   ├── HE/
+    │   └── IHC/
+    └── val/
+        ├── HE/
+        └── IHC/
+- Tiles: RGB `.png`, 256 × 256 px, at 10x (≈ X µm/px). Other formats are ignored.
+- H&E and IHC tiles are paired by natural-sorted filename order, so give each pair
+  the same filename (e.g. `tile_0001.png` in both `HE/` and `IHC/`) and keep the
+  number of files in both folders identical.
   
 ```bash
 python train.py --name "HE2IHC" --num-itr 36501 --lr-step 365 --corrupt "mixture" --save-pt-every 3650 --val-every 3650 --image-size 256 --dataset-dir /home/labuser1/Desktop/tiles_10x_2026 --batch-size 128 --microbatch 1 --beta-max 0.3 --log-dir /home/labuser1/PycharmProjects/i2sb_uncon/logs 
